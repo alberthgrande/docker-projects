@@ -1,0 +1,41 @@
+docker command
+
+1. docker images - check the images
+2. docker ps - check the container running
+3. docker pull {NAME}:{TAG} - docker pull nginx:1.29 - pull the image from registry docker
+4. docker run {NAME}:{TAG} - docker run nginx:1.29 - it creates a container from given image and starts
+5. -d or --detach - runs the container in the background and prints the container ID
+6. -p or --publish - runs the publish container's port to the host (-p {HOST_PORT}:{CONTAINER_PORT})
+7. docker ps -a -> view all the docker container created using terminal
+8. docker start {CONTAINER_ID} -> start the docker container previously created
+9. docker stop {CONTAINER_ID} -> stop the docker container
+10. --name {NAME} -> assign a name to the docker container
+
+create docker file
+
+install a docker image
+
+FROM:
+-> build this image from the specified docker image
+
+FROM node:25-alpine3.22
+
+RUN:
+-> execute the file inside the docker container environment
+
+RUN npm install
+
+COPY -> copies the files or directories from <src> and adds them to the filesystem of the container at the path <dest>
+
+while "RUN> is executed in the docker container, "COPY" is executed on the host
+
+WORKDIR:
+-> set the working directory for all following commands
+-> like changing into a directory: "cd..."
+
+CMD:
+-> the instruction that is to be executed when the docker containers starts
+-> there can be only one "CMD" instruction in a DOCKERFILE
+
+11. docker build {PATH} -> builds a docker image from DOCKERFILE
+12. -t or --tag -> sets a name and optionally a tag in the "NAME:TAG" format
